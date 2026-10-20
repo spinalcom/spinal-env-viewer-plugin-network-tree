@@ -1,4 +1,4 @@
-console.log("spinal-env-viewer-plugin-network-tree loaded 2");
+console.log("spinal-env-viewer-plugin-network-tree loaded 3");
 import "./buttons";
 import "./vue/dialogs";
 import "./vue/panels";

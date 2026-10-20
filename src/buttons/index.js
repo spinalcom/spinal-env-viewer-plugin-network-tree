@@ -11,6 +11,7 @@ import editLinkButton from "./link_to_virtual_profil/editLinkButton";
 import unlinkProfil from "./link_to_virtual_profil/unlinkProfil";
 
 import linkToGTBNetworkBtn from "./link_to_gtb_network/linkToGtb";
+import moveItemsBtn from "./network_buttons/moveHardwareItems";
 
 export {
   addBimObjectBtn,
@@ -23,5 +24,6 @@ export {
   editLinkButton,
   seeSubItems,
   linkToGTBNetworkBtn,
-  clearAutomateContent
+  clearAutomateContent,
+  moveItemsBtn
 }

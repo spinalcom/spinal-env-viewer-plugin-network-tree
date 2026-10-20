@@ -8,8 +8,7 @@ import {
 // import networkTreeService from "../../services";
 
 import { CONSTANTS, NetworkTreeService } from "spinal-env-viewer-plugin-network-tree-service";
-
-const SIDEBAR = "GraphManagerSideBar";
+import { SIDEBAR } from "../../js/constants";
 
 
 class AddBimObjects extends SpinalContextApp {

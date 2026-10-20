@@ -19,7 +19,8 @@
 		"spinal-model-bmsnetwork": "git+https://github.com/spinalcom/spinal-model-bmsnetwork.git",
 		"spinal-env-viewer-plugin-network-tree-service": "git+https://github.com/spinalcom/spinal-env-viewer-plugin-network-tree-service.git",
 		"vm": "^0.1.0",
-		"vue-codemirror": "^4.0.6"
+		"vue-codemirror": "^4.0.6",
+		"@syncfusion/ej2-vue-grids": "^35.1.41"
 	},
 	"browserify": {
 		"transform": [

@@ -8,7 +8,8 @@ import {
     PERSONALIZED_ATTRIBUTE_DIALOG,
     PERSONALIZE_NAMING_CONVENTION,
     LINK_TO_GTB_DIALOG,
-    EDIT_LINK_TO_GTB_DEVICE
+    EDIT_LINK_TO_GTB_DEVICE,
+    MOVE_ITEM_INTO_HARDWARE_DIALOG,
 } from "../../js/constants";
 
 
@@ -23,6 +24,7 @@ import PersonalizeNamingConvention from "./network_dialogs/personalizeNamingConv
 
 import LinkToGtbDialog from "./link_to_gtb/linkToGtbDialog.vue";
 import EditLinkToGTBDevice from "./link_to_gtb/confirmLinkToGTB.vue"
+import MoveItemsDialog from "./network_dialogs/moveItemsDialog.vue";
 
 const dialogs = [
     {
@@ -62,6 +64,11 @@ const dialogs = [
     {
         name: EDIT_LINK_TO_GTB_DEVICE,
         vueMountComponent: Vue.extend(EditLinkToGTBDevice),
+        parentContainer: document.body
+    },
+    {
+        name: MOVE_ITEM_INTO_HARDWARE_DIALOG,
+        vueMountComponent: Vue.extend(MoveItemsDialog),
         parentContainer: document.body
     }
 ]

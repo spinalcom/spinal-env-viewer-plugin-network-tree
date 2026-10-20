@@ -9,7 +9,7 @@ import {
 } from "spinal-env-viewer-graph-service";
 
 import { spinalPanelManagerService } from "spinal-env-viewer-panel-manager-service";
-import { CONFIRM_UNLIK_PROFIL_DIALOG } from "../../js/constants";
+import { CONFIRM_UNLIK_PROFIL_DIALOG, SIDEBAR } from "../../js/constants";
 
 import { BIM_OBJECT_TYPE } from "spinal-env-viewer-plugin-forge/dist/Constants";
 
@@ -17,8 +17,6 @@ import { BIM_OBJECT_TYPE } from "spinal-env-viewer-plugin-forge/dist/Constants";
 // import utilities from "../../js/utilities";
 
 import { CONSTANTS } from "spinal-env-viewer-plugin-network-tree-service";
-
-const SIDEBAR = "GraphManagerSideBar";
 
 class UnLinkAutomateToProfil extends SpinalContextApp {
   constructor() {

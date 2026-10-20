@@ -8,9 +8,8 @@ import { spinalPanelManagerService } from "spinal-env-viewer-panel-manager-servi
 
 // import spinalNetworkTreeService from "../../services";
 import { CONSTANTS } from "spinal-env-viewer-plugin-network-tree-service";
+import { SIDEBAR } from "../../js/constants";
 
-
-const SIDEBAR = "GraphManagerSideBar";
 
 
 class ClearAutomateContent extends SpinalContextApp {

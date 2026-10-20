@@ -37,8 +37,7 @@ import {
   NetworkTreeService,
 } from "spinal-env-viewer-plugin-network-tree-service";
 import * as lodash from "lodash";
-
-const SIDEBAR = "GraphManagerSideBar";
+import { SIDEBAR } from "../../js/constants";
 
 const automateWatched = new Map();
 

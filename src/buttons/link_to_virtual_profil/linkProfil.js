@@ -4,7 +4,7 @@ import {
 } from "spinal-env-viewer-context-menu-service";
 
 import { spinalPanelManagerService } from "spinal-env-viewer-panel-manager-service";
-import { LINK_AUTOMATE_TO_PROFIL_DIALOG } from "../../js/constants";
+import { LINK_AUTOMATE_TO_PROFIL_DIALOG, SIDEBAR } from "../../js/constants";
 
 import { CONSTANTS } from "spinal-env-viewer-plugin-network-tree-service";
 import {
@@ -12,7 +12,6 @@ import {
   SPINAL_RELATION_PTR_LST_TYPE,
 } from "spinal-env-viewer-graph-service";
 
-const SIDEBAR = "GraphManagerSideBar";
 
 // import spinalNetworkTreeService from "../../services";
 

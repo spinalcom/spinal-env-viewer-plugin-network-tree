@@ -6,13 +6,10 @@ import {
 import {
   spinalPanelManagerService
 } from "spinal-env-viewer-panel-manager-service";
-import { GENERATE_AUTOMATE_CONTEXT_PANEL } from "../../js/constants";
+import { GENERATE_AUTOMATE_CONTEXT_PANEL, SIDEBAR } from "../../js/constants";
 
 // import spinalNetworkTreeService from "../../services";
 import { CONSTANTS } from "spinal-env-viewer-plugin-network-tree-service";
-
-
-const SIDEBAR = "GraphManagerSideBar";
 
 
 class GenerateAutomateContext extends SpinalContextApp {

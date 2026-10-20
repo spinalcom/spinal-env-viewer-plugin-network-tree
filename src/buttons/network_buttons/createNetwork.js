@@ -4,10 +4,7 @@ const { spinalPanelManagerService } = require("spinal-env-viewer-panel-manager-s
 
 // import networkService from "../../services"
 import { CONSTANTS } from "spinal-env-viewer-plugin-network-tree-service";
-import { CREATE_NETWORK_DIALOG } from "../../js/constants";
-
-const SIDEBAR = "GraphManagerSideBar";
-
+import { CREATE_NETWORK_DIALOG, SIDEBAR } from "../../js/constants";
 
 
 class CreateNetWork extends SpinalContextApp {

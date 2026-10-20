@@ -10,9 +10,7 @@ import { NETWORK_TREE_DETAIL_PANEL } from "../../../js/constants";
 
 // import networkTreeService from "../../services";
 import { CONSTANTS } from "spinal-env-viewer-plugin-network-tree-service";
-const SIDEBAR = "GraphManagerSideBar";
-
-
+import { SIDEBAR } from "../../js/constants";
 
 
 class TableDetail extends SpinalContextApp {
