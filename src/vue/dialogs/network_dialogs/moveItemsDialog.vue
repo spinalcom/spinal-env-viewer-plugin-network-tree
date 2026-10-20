@@ -6,23 +6,32 @@
         <md-dialog-content class="moveItemsDialogContent">
             <p v-if="!isReviewing">Drag an item onto its new parent, then click Review changes.</p>
             <p v-else>Review all changes before saving. Cancel a change to restore its original parent.</p>
+            <p v-if="!isReviewing">Click equipment names or check their boxes, then drag a selected item onto an
+                automate.</p>
+            <p v-if="!isReviewing && selectedEquipment.length">{{ selectedEquipment.length }} equipment item(s) selected
+            </p>
             <p v-if="errorMessage" class="errorMessage" role="alert">{{ errorMessage }}</p>
             <p v-if="isLoading">Loading...</p>
             <p v-if="isSaving">Saving...</p>
             <p v-if="pendingMoves.length">{{ unsavedMoves.length }} pending move(s),
                 {{ pendingMoves.length - unsavedMoves.length }} saved move(s)</p>
             <div v-show="!isReviewing" class="content">
-                <div class="title">Destination</div>
+                <!-- <div class="title">Destination</div> -->
                 <div class="list">
                     <v-treeview dark activatable hoverable transition item-text="name" item-key="id" rounded
                         selected-color="primary" :items="destinationTree" :open.sync="openNodes"
                         :load-children="loadDestinationChildren">
                         <template #label="{ item }">
                             <div class="nodeLabel" :draggable="!isBusy && item.id !== context.id"
+                                @click="onNodeClick($event, item)"
                                 @dragstart.stop="onDragStart($event, item)" @dragend="onDragEnd"
                                 @dragover.stop="onDragOver($event, item)" @dragleave="onDragLeave($event)"
                                 @drop.stop.prevent="onDrop($event, item)"
-                                :class="{ dropTarget: dropTargetId === item.id }">
+                                :class="{ dropTarget: dropTargetId === item.id, selectedEquipment: selectedEquipment.includes(item) }">
+                                <input v-if="getNodeKind(item) === 'equipment'" type="checkbox"
+                                    :aria-label="'Select ' + item.name" :checked="selectedEquipment.includes(item)"
+                                    :disabled="isBusy || saveBlocked" @click.stop
+                                    @change="toggleEquipment(item, $event.target.checked)" @dragstart.stop.prevent>
                                 {{ item.name }}
                             </div>
                         </template>
@@ -46,14 +55,16 @@
                             <td>{{ move.fromName }} <small>{{ move.fromId }}</small></td>
                             <td>{{ move.toName }} <small>{{ move.toId }}</small></td>
                             <td aria-live="polite">
-                                <span :class="{ successMessage: move.status === 'success', errorMessage: move.status === 'error' }">
+                                <span
+                                    :class="{ successMessage: move.status === 'success', errorMessage: move.status === 'error' }">
                                     {{ move.status }}
                                 </span>
                                 <small v-if="move.errorMessage" class="errorMessage">{{ move.errorMessage }}</small>
                             </td>
                             <td>
-                                <md-button v-if="move.status !== 'success'" class="md-primary" :disabled="isBusy || saveBlocked"
-                                    @click="cancelMove(move)">Cancel change</md-button>
+                                <md-button v-if="move.status !== 'success'" class="md-primary"
+                                    :disabled="isBusy || saveBlocked" @click="cancelMove(move)">Cancel
+                                    change</md-button>
                             </td>
                         </tr>
                     </tbody>
@@ -66,8 +77,7 @@
             <md-button class="md-primary" :disabled="isBusy" @click="closeDialog(false)">Close</md-button>
             <md-button v-if="isReviewing" class="md-primary" :disabled="isBusy"
                 @click="isReviewing = false">Back</md-button>
-            <md-button v-if="!isReviewing" class="md-primary"
-                :disabled="isBusy || saveBlocked || !pendingMoves.length"
+            <md-button v-if="!isReviewing" class="md-primary" :disabled="isBusy || saveBlocked || !pendingMoves.length"
                 @click="reviewChanges">Review changes</md-button>
             <md-button v-else class="md-primary" :disabled="isBusy || saveBlocked || !unsavedMoves.length"
                 @click="saveMoves">Confirm and save</md-button>
@@ -92,7 +102,8 @@ export default {
             pendingMoves: [],
             nextChangeId: 0,
             isReviewing: false,
-            draggedItem: null,
+            selectedEquipment: [],
+            draggedItems: [],
             dropTargetId: null,
             isLoading: false,
             loadingChildren: 0,
@@ -120,6 +131,7 @@ export default {
         async opened(option) {
             this.context = option.context;
             this.pendingMoves = [];
+            this.selectedEquipment = [];
             this.onDragEnd();
             this.nextChangeId = 0;
             this.isReviewing = false;
@@ -223,25 +235,61 @@ export default {
             return "";
         },
 
+        onNodeClick(event, item) {
+            if (this.getNodeKind(item) !== "equipment") return;
+            event.stopPropagation();
+            this.toggleEquipment(item, !this.selectedEquipment.includes(item));
+        },
+
+        toggleEquipment(item, checked) {
+            if (this.isBusy || this.isReviewing || this.saveBlocked) return;
+            if (this.getNodeKind(item) !== "equipment") {
+                this.errorMessage = "Only equipment can be selected for a multiple-item move.";
+                return;
+            }
+            if (checked) {
+                if (!this.selectedEquipment.includes(item)) this.selectedEquipment.push(item);
+            } else {
+                this.selectedEquipment = this.selectedEquipment.filter(selected => selected !== item);
+            }
+        },
+
+        getDragDropError(sources, destination) {
+            if (!sources.length) return "Drag an item from this tree.";
+            if (sources.length > 1 && sources.some(source => this.getNodeKind(source) !== "equipment")) {
+                return "Only equipment can be moved together.";
+            }
+            for (const source of sources) {
+                const error = this.getDropError(source, destination);
+                if (error) return `${source.name}: ${error}`;
+            }
+            return "";
+        },
+
         onDragStart(event, item) {
             if (this.isBusy || this.isReviewing || this.saveBlocked || item.id === this.context.id) {
                 event.preventDefault();
                 return;
             }
             this.errorMessage = "";
-            this.draggedItem = item;
+            if (this.getNodeKind(item) === "equipment" && this.selectedEquipment.includes(item)) {
+                this.draggedItems = this.selectedEquipment.slice();
+            } else {
+                this.selectedEquipment = [];
+                this.draggedItems = [item];
+            }
             event.dataTransfer.effectAllowed = "move";
-            event.dataTransfer.setData("text/plain", item.id);
+            event.dataTransfer.setData("text/plain", JSON.stringify(this.draggedItems.map(source => source.id)));
         },
 
         onDragEnd() {
-            this.draggedItem = null;
+            this.draggedItems = [];
             this.dropTargetId = null;
         },
 
         onDragOver(event, item) {
             this.dropTargetId = null;
-            if (this.getDropError(this.draggedItem, item)) return;
+            if (this.getDragDropError(this.draggedItems, item)) return;
             event.preventDefault();
             event.dataTransfer.dropEffect = "move";
             this.dropTargetId = item.id;
@@ -252,8 +300,8 @@ export default {
         },
 
         async onDrop(event, destination) {
-            const source = this.draggedItem;
-            const errorMessage = this.getDropError(source, destination);
+            const sources = this.draggedItems.slice();
+            const errorMessage = this.getDragDropError(sources, destination);
             this.onDragEnd();
             if (errorMessage) {
                 this.errorMessage = errorMessage;
@@ -263,15 +311,18 @@ export default {
             this.errorMessage = "";
             try {
                 await this.loadDestinationChildren(destination);
-                if (destination.children.some(child => child.id === source.id)) {
-                    throw new Error("This item already belongs to that parent.");
+                // Check every item before mutating the preview.
+                for (const source of sources) {
+                    if (destination.children.some(child => child.id === source.id)) {
+                        throw new Error(`${source.name}: This item already belongs to that parent.`);
+                    }
+                    const parent = this.findItem(source.parentId);
+                    if (!parent || !parent.children.includes(source)) {
+                        throw new Error("The original parent could not be found. Close and reopen the dialog.");
+                    }
                 }
-                const parent = this.findItem(source.parentId);
-                if (!parent || !parent.children.includes(source)) {
-                    throw new Error("The original parent could not be found. Close and reopen the dialog.");
-                }
-                this.stageMove(source, destination);
-                if (!this.openNodes.includes(destination.id)) this.openNodes.push(destination.id);
+                for (const source of sources) this.stageMove(source, destination);
+                this.selectedEquipment = [];
             } catch (error) {
                 this.reportError(error);
             } finally {
@@ -480,6 +531,10 @@ export default {
 
 .nodeLabel[draggable="true"] {
     cursor: grab;
+}
+
+.selectedEquipment {
+    background-color: rgba(33, 150, 243, 0.15);
 }
 
 .dropTarget {

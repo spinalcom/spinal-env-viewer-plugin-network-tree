@@ -11,8 +11,13 @@ an item onto its new parent:
   Without floors, automates can only be dropped onto the context.
 - Floors can only be dropped onto the context.
 
-Drag-and-drop moves one item at a time. Multiple individual changes can be
-prepared before reviewing and saving.
+Floors and automates move one at a time. To move multiple equipment items, click
+their names or check their boxes, then drag any selected item onto an automate.
+Clicking an equipment name again deselects it. Equipment can be selected
+from different parents. Dragging an unchecked item clears the selection and moves
+only that item. A drop is rejected in full if any item cannot move to the target.
+Successful drops clear the selection; every item retains its own review entry,
+cancellation action and save status.
 
 Automates are identified by `isAutomate: true` (network groups or BIM objects).
 Other network groups represent floors; other BIM objects represent equipment.
