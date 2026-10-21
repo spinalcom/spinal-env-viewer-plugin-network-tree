@@ -64,7 +64,8 @@ with this file. If not, see
 <script>
 import { spinalPanelManagerService } from "spinal-env-viewer-panel-manager-service";
 import { PERSONALIZED_ATTRIBUTE_DIALOG } from "../../../js/constants";
-// import { spinalPanelManagerService } from "spinal-env-viewer-panel-manager-service";
+import { DEFAULT_VALUES } from "../../../js/attributeConfig";
+
 export default {
 	name: "configuration",
 	props: {
