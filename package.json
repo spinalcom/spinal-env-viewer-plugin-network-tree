@@ -10,17 +10,21 @@
 	"author": "",
 	"license": "ISC",
 	"dependencies": {
+		"codemirror": "^5.65.21",
 		"dedent": "^0.7.0",
-		"imgurify": "^2.0.1",
-		"lodash": "^4.17.21",
+		"file-saver": "^2.0.5",
+		"lodash": "^4.18.1",
 		"spinal-env-viewer-context-menu-service": "git+https://github.com/spinalcom/spinal-env-viewer-context-menu-service.git",
 		"spinal-env-viewer-graph-service": "git+https://github.com/spinalcom/Spinal-Graph-Service.git",
-		"spinal-env-viewer-plugin-device_profile": "git+https://github.com/spinalcom/spinal-env-viewer-plugin-device_profile.git",
-		"spinal-model-bmsnetwork": "git+https://github.com/spinalcom/spinal-model-bmsnetwork.git",
 		"spinal-env-viewer-plugin-network-tree-service": "git+https://github.com/spinalcom/spinal-env-viewer-plugin-network-tree-service.git",
-		"vm": "^0.1.0",
-		"vue-codemirror": "^4.0.6",
-		"@syncfusion/ej2-vue-grids": "^35.1.41"
+		"spinal-model-bmsnetwork": "git+https://github.com/spinalcom/spinal-model-bmsnetwork.git",
+		"vue-codemirror": "^4.0.6"
+	},
+	"peerDependencies": {
+		"vue": "^2.7.16"
+	},
+	"engines": {
+		"node": ">=24"
 	},
 	"browserify": {
 		"transform": [
